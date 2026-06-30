@@ -13,14 +13,14 @@ class Flower(Plant):
         self.color = color
         self.bloom = bloomed
 
-    def bloom(self):
+    def bloomm(self):
         self.bloom = True
 
     def flower_show(self):
-        print("\n=== Flower")
         super().show()
         print(f" Color: {self.color}")
         if self.bloom == False:
+            print(" Rose has not bloomed yet")
             print("[asking the rose to bloom]")
         else:
             print(" Rose is blooming beautifully!")
@@ -35,7 +35,6 @@ class Tree(Plant):
         print(f"Tree {self.name} now produce a shade of {self._height}cm long and {self.diameter}cm wide.")
 
     def tree_show(self):
-        print("\n=== Tree")
         super().show()
         print(f" Trunk diameter: {self.diameter}cm")
         self.shade()
@@ -52,7 +51,6 @@ class Vegetable(Plant):
         self._height += cm
 
     def vegetable_show(self):
-        print("\n=== Vegetable")
         super().show()
         print(f" Harvest season: April\n Nutritional value: {self.nutritional}")
 
@@ -63,13 +61,18 @@ class Vegetable(Plant):
 
 if __name__ == "__main__":
     print("=== Garden Plant Types ===")
+    print("=== Flower")
     rose = Flower("Rose", 15.0, 10, "red", False)
     rose.flower_show()
     rose = Flower("Rose", 15.0, 10, "red", True)
     rose.flower_show()
+    print("\n=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.tree_show()
-    tomato = Vegetable("Tomato", 5.0, 10, 10)
-    tomato.age_day(5)
-    tomato.grow(1.7)
+    print("\n=== Vegetable")
+    tomato = Vegetable("Tomato", 5.0, 29, 0)
+    tomato.vegetable_show()
+    tomato = Vegetable("Tomato", 5.0, 10, 20)
+    tomato.age_day(20)
+    tomato.grow(42.7)
     tomato.vegetable_show()
