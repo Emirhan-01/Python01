@@ -17,6 +17,7 @@ class Plant:
 		self.grow_c += 1
 
 	def show(self):
+		self.show_c += 1
 		print(f"{self.name}: {self._height}cm, {self._age} days old")
 
 	@staticmethod
@@ -29,10 +30,11 @@ class Plant:
 				print(f"Is {day} days more than a year? -> False")
 
 	@classmethod
-	def generator(self, obj):
-			produced = obj("Unknown plant", 0.0, 0)
+	def generator(cls):
+			produced = cls("Unknown plant", 0.0, 0)
+			produced.show()
 			print("[statistics for Unknown plant]")
-			print(f"Stats: {self.grow_c} grow, {self.age_c} age, {self.show_c} show")
+			print(f"Stats: {produced.grow_c} grow, {produced.age_c} age, {produced.show_c} show")
 
 class Flower(Plant):
 	def __init__(self, name: str, height: float, age: int, color: str, bloomed: bool):
@@ -105,18 +107,25 @@ class Seed(Flower):
 	def __init__(self, name: str, height: float, age: int, color: str, bloomed: bool):
 		super().__init__(name, height, age, color, bloomed)
 		self.seeds = 0
+		self.s_show = 0
 
-	def bloom(self):
-		super().bloom()
+	def bloome(self):
+		super().bloomm()
 		self.seeds = 42
 
 	def seed_show(self):
-		super().flower_show()
-		print(f"Seeds: {self.seeds}")
+		self.s_show += 1
+		super().show()
+		print(f" Color: {self.color}")
 		if self.bloom == False:
-			print(f"[make {self.name} grow, age and bloom]")
+			print(f" {self.name} has not bloomed yet")
+			print(f" [make {self.name} grow, age and bloom]")
+			print(f" Seeds: {self.seeds}")
 		else:
+			print(f" {self.name} is blooming beutifully!")
+			print(f" Seeds: {self.seeds}")
 			print(f"[statistics for {self.name}]")
+			print(f"Stats: {self.grow_c} grow, {self.age_c} age, {self.s_show} show")
 
 if __name__ == "__main__":
 	print("=== Garden statistics ===")
@@ -136,4 +145,10 @@ if __name__ == "__main__":
 	print("\n=== Seed")
 	sunflower = Seed("Sunflower", 80.0, 45, "yellow", False)
 	sunflower.seed_show()
+	sunflower.bloome()
+	sunflower.grow(8.8)
+	sunflower.age_day(6)
+	sunflower.seed_show()
+	print("\n=== Anonymous")
+	Plant.generator()
 
