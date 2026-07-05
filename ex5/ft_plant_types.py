@@ -4,6 +4,12 @@ class Plant:
         self._height = height
         self._age = age
 
+    def age_day(self, day: int):
+        self._age += day
+
+    def grow(self, cm: float):
+        self._height += cm
+
     def show(self):
         print(f"{self.name}: {self._height}cm, {self._age} days old")
 
@@ -43,12 +49,6 @@ class Vegetable(Plant):
     def __init__(self, name: str, height: float, age: int, nutritional: int):
         super().__init__(name, height, age)
         self.nutritional = nutritional
-
-    def age_day(self, day: int):
-        self._age += day
-
-    def grow(self, cm: float):
-        self._height += cm
 
     def vegetable_show(self):
         super().show()

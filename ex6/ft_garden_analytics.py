@@ -86,12 +86,6 @@ class Vegetable(Plant):
 		self.nutritional = nutritional
 		self.v_show = 0
 
-	def age_day(self, day: int):
-		self._age += day
-
-	def grow(self, cm: float):
-		self._height += cm
-
 	def vegetable_show(self):
 		self.v_show += 1
 		super().show()
