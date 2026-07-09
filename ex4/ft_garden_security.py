@@ -37,6 +37,8 @@ if __name__ == "__main__":
     print(f"Plant created: {rose.show()}\n")
     rose.set_height(30)
     rose.set_age(40)
+    rose.set_height(-1)
+    rose.set_age(-1)
     print(f"Current state: {rose.show()}")
     
     

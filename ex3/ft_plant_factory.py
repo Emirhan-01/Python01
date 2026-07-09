@@ -25,8 +25,6 @@ garden = [
 
 if __name__ == "__main__":
 	print("=== Plant Factory Output ===")
-
-	garden[0].show()
-	garden[0].age_one_day()
-	garden[0].grow()
-	garden[0].show()
+	for i in range(0, 5):
+		print("Created: ", end="")
+		garden[i].show()
