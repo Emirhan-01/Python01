@@ -1,10 +1,11 @@
 class Plant:
-	name = ""
-	height = 0.0
-	age = 0
+    name = ""
+    height = 0.0
+    age = 0
 
-	def show(self) -> None:
-		print(f"{self.name}: {self.height}cm {self.age} days old")
+    def show(self) -> None:
+        print(f"{self.name}: {self.height}cm {self.age} days old")
+
 
 rose = Plant()
 sunflower = Plant()
@@ -24,8 +25,7 @@ cactus.age = 120
 
 
 if __name__ == "__main__":
-	print("=== Garden Plant Registry ===")
-	rose.show()
-	sunflower.show()
-	cactus.show()
-
+    print("=== Garden Plant Registry ===")
+    rose.show()
+    sunflower.show()
+    cactus.show()
