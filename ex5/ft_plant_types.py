@@ -4,13 +4,13 @@ class Plant:
         self._height = height
         self._age = age
 
-    def age_day(self, day: int):
+    def age_day(self, day: int) -> None:
         self._age += day
 
-    def grow(self, cm: float):
+    def grow(self, cm: float) -> None:
         self._height += cm
 
-    def show(self):
+    def show(self) -> None:
         print(f"{self.name}: {self._height}cm, {self._age} days old")
 
 
@@ -22,10 +22,10 @@ class Flower(Plant):
         self.color = color
         self.bloom = bloomed
 
-    def bloom_flower(self):
+    def bloom_flower(self) -> None:
         self.bloom = True
 
-    def flower_show(self):
+    def flower_show(self) -> None:
         super().show()
         print(f" Color: {self.color}")
         if not self.bloom:
@@ -40,14 +40,14 @@ class Tree(Plant):
         super().__init__(name, height, age)
         self.diameter = diameter
 
-    def shade(self):
+    def shade(self) -> None:
         print("[asking the oak to produce shade]")
         print(
             f"Tree {self.name} now produce a shade of "
             f"{self._height}cm long and {self.diameter}cm wide."
         )
 
-    def tree_show(self):
+    def tree_show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self.diameter}cm")
         self.shade()
@@ -58,7 +58,7 @@ class Vegetable(Plant):
         super().__init__(name, height, age)
         self.nutritional = nutritional
 
-    def vegetable_show(self):
+    def vegetable_show(self) -> None:
         super().show()
         print(
             f" Harvest season: April\n "

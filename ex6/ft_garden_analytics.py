@@ -8,20 +8,20 @@ class Plant:
         self.age_c = 0
         self.shade_c = 0
 
-    def age_day(self, day: int):
+    def age_day(self, day: int) -> None:
         self._age += day
         self.age_c += 1
 
-    def grow(self, cm: float):
+    def grow(self, cm: float) -> None:
         self._height += cm
         self.grow_c += 1
 
-    def show(self):
+    def show(self) -> None:
         self.show_c += 1
         print(f"{self.name}: {self._height}cm, {self._age} days old")
 
     @staticmethod
-    def year(day: int):
+    def year(day: int) -> None:
         if day < 0:
             print("The day value cannot be less than 0 !!!")
         elif day > 365:
@@ -30,7 +30,7 @@ class Plant:
             print(f"Is {day} days more than a year? -> False")
 
     @classmethod
-    def generator(cls):
+    def generator(cls) -> None:
         produced = cls("Unknown plant", 0.0, 0)
         produced.show()
         print("[statistics for Unknown plant]")
@@ -46,7 +46,7 @@ class Flower(Plant):
         self.bloom = bloomed
         self.f_show = 0
 
-    def flower_show(self):
+    def flower_show(self) -> None:
         self.f_show += 1
         super().show()
         print(f" Color: {self.color}")
@@ -62,7 +62,7 @@ class Flower(Plant):
             print(f"Stats: {self.grow_c} grow, {self.age_c} age, "
                   f"{self.f_show} show")
 
-    def bloomm(self):
+    def bloomm(self) -> None:
         self.bloom = True
 
 
@@ -72,13 +72,13 @@ class Tree(Plant):
         self.diameter = diameter
         self.t_show = 0
 
-    def shade(self):
+    def shade(self) -> None:
         self.shade_c += 1
         print(f"[statics for {self.name}]")
         print(f"Stats: {self.grow_c} grow, {self.age_c} age, "
               f"{self.t_show} show\n {self.shade_c} shade")
 
-    def tree_show(self):
+    def tree_show(self) -> None:
         self.t_show += 1
         super().show()
         print(f" Trunk diameter: {self.diameter}cm")
@@ -90,26 +90,6 @@ class Tree(Plant):
               f"long and {self.diameter}cm wide.")
 
 
-class Vegetable(Plant):
-    def __init__(self, name: str, height: float, age: int, nutritional: int):
-        super().__init__(name, height, age)
-        self.nutritional = nutritional
-        self.v_show = 0
-
-    def vegetable_show(self):
-        self.v_show += 1
-        super().show()
-        print(" Harvest season: April")
-        print(f"Nutritional value: {self.nutritional}")
-        print(f"Stats: {self.grow_c} grow, {self.age_c} age, "
-              f"{self.v_show} show")
-
-        if (self._age + self.nutritional) < 30:
-            if self._age < 30:
-                i = 30 - self._age - self.nutritional
-                print(f"[make tomato grow and age for {i} days]")
-
-
 class Seed(Flower):
     def __init__(self, name: str, height: float, age: int, color: str,
                  bloomed: bool):
@@ -117,11 +97,11 @@ class Seed(Flower):
         self.seeds = 0
         self.s_show = 0
 
-    def bloome(self):
+    def bloome(self) -> None:
         super().bloomm()
         self.seeds = 42
 
-    def seed_show(self):
+    def seed_show(self) -> None:
         self.s_show += 1
         super().show()
         print(f" Color: {self.color}")
