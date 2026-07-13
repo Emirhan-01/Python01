@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+
+
 class Plant:
     def __init__(self, name: str, height: float, age: int):
         self.name = name
@@ -18,7 +21,7 @@ class Plant:
     def set_age(self, new_age: int) -> None:
         if new_age < 0:
             print(f"{self.name}: Error, age can't be negative")
-            print("Age update rejected\n")
+            print("Age update rejected")
         else:
             self._age = new_age
             print(f"Age updated: {self._age} days\n")
@@ -38,4 +41,4 @@ if __name__ == "__main__":
     rose.set_age(40)
     rose.set_height(-1)
     rose.set_age(-1)
-    print(f"Current state: {rose.show()}")
+    print(f"\nCurrent state: {rose.show()}")

@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+
+
 name = "Walnut"
 height = "15 meters"
 age = "10 yers"
