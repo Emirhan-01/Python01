@@ -15,10 +15,10 @@ class Plant:
 
     def show(self) -> None:
         print(f"{self._name}: {self._height}cm, {self._age} days old")
-    
+
     def set_height(self, new_height: float) -> None:
         if new_height < 0:
-            print(f"{self.name}: Error, height can't be negative")
+            print(f"{self._name}: Error, height can't be negative")
             print("Height update rejected")
         else:
             self._height = new_height
@@ -26,7 +26,7 @@ class Plant:
 
     def set_age(self, new_age: int) -> None:
         if new_age < 0:
-            print(f"{self.name}: Error, age can't be negative")
+            print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected")
         else:
             self._age = new_age
@@ -85,11 +85,11 @@ class Vegetable(Plant):
             self.nutritional = nutritional = 0
         else:
             self.nutritional = nutritional
-        
+
     def age(self, day: int) -> None:
         super().age(day)
         self.nutritional += day * 2
-        
+
     def grow(self, cm: float) -> None:
         super().grow(cm)
         self.nutritional += int(cm * 1.5)
