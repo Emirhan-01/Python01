@@ -40,12 +40,10 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(
-        self, name: str, height: float, age: int, color: str,
-            bloomed: bool):
+    def __init__(self, name: str, height: float, age: int, color: str):
         super().__init__(name, height, age)
         self.color = color
-        self._bloom = bloomed
+        self._bloom = False
 
     def bloom(self) -> None:
         self._bloom = True
@@ -61,11 +59,13 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    def __init__(self, name: str, height: float, age: int, diameter: float):
+    def __init__(
+        self, name: str, height: float, age: int, trunk_diameter: float
+    ):
         super().__init__(name, height, age)
-        self.diameter = diameter
+        self.diameter = trunk_diameter
 
-    def shade(self) -> None:
+    def produce_shade(self) -> None:
         print("[asking the oak to produce shade]")
         print(
             f"Tree {self._name} now produce a shade of "
@@ -75,16 +75,21 @@ class Tree(Plant):
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self.diameter}cm")
-        self.shade()
+        self.produce_shade()
 
 
 class Vegetable(Plant):
-    def __init__(self, name: str, height: float, age: int, nutritional: int):
+    def __init__(
+        self, name: str, height: float, age: int,
+        nutritional_value: int = 0
+    ):
         super().__init__(name, height, age)
-        if nutritional < 0:
-            self.nutritional = nutritional = 0
+        self.harvest_season = "April"
+
+        if nutritional_value < 0:
+            self.nutritional = 0
         else:
-            self.nutritional = nutritional
+            self.nutritional = nutritional_value
 
     def age(self, day: int) -> None:
         super().age(day)
@@ -97,8 +102,8 @@ class Vegetable(Plant):
     def show(self) -> None:
         super().show()
         print(
-            f" Harvest season: April\n "
-            f"Nutritional value: {self.nutritional}"
+            f" Harvest season: April\n"
+            f" Nutritional value: {self.nutritional}"
         )
 
         if (self._age + self.nutritional) < 30:
@@ -110,7 +115,7 @@ class Vegetable(Plant):
 if __name__ == "__main__":
     print("=== Garden Plant Types ===")
     print("=== Flower")
-    rose = Flower("Rose", 15.0, 10, "red", False)
+    rose = Flower("Rose", 15.0, 10, "red")
     rose.show()
 
     rose.bloom()
