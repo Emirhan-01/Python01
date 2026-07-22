@@ -10,11 +10,11 @@ class Plant:
         self.set_height(height)
         self.set_age(age)
 
-    def age(self, day: int) -> None:
-        self._age += day
+    def age(self) -> None:
+        self._age += 1
 
-    def grow(self, cm: float) -> None:
-        self._height += cm
+    def grow(self) -> None:
+        self._height += 0.8
 
     def show(self) -> None:
         print(f"{self._name}: {self._height}cm, {self._age} days old")
@@ -25,7 +25,6 @@ class Plant:
             print("Height update rejected")
         else:
             self._height = new_height
-            print(f"Height updated: {self._height}cm")
 
     def set_age(self, new_age: int) -> None:
         if new_age < 0:
@@ -33,7 +32,6 @@ class Plant:
             print("Age update rejected")
         else:
             self._age = new_age
-            print(f"Age updated: {self._age} days\n")
 
     def get_height(self) -> str:
         return f"{self._height}cm"
@@ -67,7 +65,7 @@ class Tree(Plant):
     ):
         super().__init__(name, height, age)
         self._diameter = 0.0
-        
+
         self.set_diameter(trunk_diameter)
 
     def produce_shade(self) -> None:
@@ -81,15 +79,13 @@ class Tree(Plant):
         super().show()
         print(f" Trunk diameter: {self._diameter}cm")
         self.produce_shade()
-        
-    
+
     def set_diameter(self, new_diameter: float) -> None:
         if new_diameter < 0:
             print(f"{self._name}: Error, trunk diameter can't be negative")
             print("Trunk diameter update rejected")
         else:
             self._diameter = new_diameter
-            print(f"Trunk diameter updated: {self._diameter}cm")
 
 
 class Vegetable(Plant):
@@ -105,19 +101,19 @@ class Vegetable(Plant):
         else:
             self.nutritional = nutritional_value
 
-    def age(self, day: int) -> None:
-        super().age(day)
-        self.nutritional += day
+    def age(self) -> None:
+        self._age += 20
+        self.nutritional += self._age * 0.5
 
-    def grow(self, cm: float) -> None:
-        super().grow(cm)
-        self.nutritional += int(cm * 0.5)
+    def grow(self) -> None:
+        self._height += 42.0
+        self.nutritional += int(self._height * 0.1)
 
     def show(self) -> None:
         super().show()
         print(
             f" Harvest season: April\n"
-            f" Nutritional value: {self.nutritional}"
+            f" Nutritional value: {int(self.nutritional)}"
         )
 
         if (self._age < 30):
@@ -143,6 +139,6 @@ if __name__ == "__main__":
     tomato = Vegetable("Tomato", 5.0, 10, 0)
     tomato.show()
 
-    tomato.age(20)
-    tomato.grow(42.7)
+    tomato.age()
+    tomato.grow()
     tomato.show()
