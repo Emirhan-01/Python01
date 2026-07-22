@@ -13,7 +13,7 @@ class Plant:
             print(f"Stats: {self._grow_c} grow, {self._age_c} age, "
                   f"{self._show_c} show")
 
-    def __init__(self, name: str, height: float, age: int):
+    def __init__(self, name: str, height: float = 0.0, age: int = 0):
         if name == "":
             print("The name of the plant cannot be empty !!!")
         elif height < 0:
@@ -101,9 +101,10 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    def __init__(self, name: str, height: float, age: int, diameter: float):
+    def __init__(self, name: str, height: float, age: int,
+                 diameter: float = 0.0):
         super().__init__(name, height, age)
-        self.diameter = diameter
+        self._diameter = diameter
         self.counter._show_c = 0
         self.shade_c = 0
 
@@ -117,12 +118,12 @@ class Tree(Plant):
 
     def show(self) -> None:
         super().show()
-        print(f" Trunk diameter: {self.diameter}cm")
+        print(f" Trunk diameter: {self._diameter}cm")
         display_stats(self)
         self.display()
         print("[asking the oak to produce shade]")
         print(f"Tree {self.name} now produce a shade of {self._height}cm "
-              f"long and {self.diameter}cm wide.")
+              f"long and {self._diameter}cm wide.")
 
 
 class Seed(Flower):
