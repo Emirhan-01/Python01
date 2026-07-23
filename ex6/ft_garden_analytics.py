@@ -39,20 +39,17 @@ class Plant:
         print(f"{self.name}: {self._height}cm, {self._age} days old")
 
     @staticmethod
+    def is_older_than_year(days: int) -> bool:
+        return days > 365
+            
+    @staticmethod
     def year(day: int) -> None:
-        if day < 0:
-            print("The day value cannot be less than 0 !!!")
-        elif day > 365:
-            print(f"Is {day} days more than a year? -> True")
-        else:
-            print(f"Is {day} days more than a year? -> False")
+        is_older = Plant.is_older_than_year(day)
+        print(f"Is {day} days more than a year? -> {is_older}")
 
     @classmethod
     def generator(cls) -> "Plant":
-        produced = cls("Unknown plant", 0.0, 0)
-        produced.show()
-        display_stats(produced)
-        return produced
+        return cls("Unknown plant", 0.0, 0)
 
     def set_height(self, new_height: float) -> None:
         if new_height < 0:
@@ -175,4 +172,7 @@ if __name__ == "__main__":
     sunflower.age(20)
     sunflower.show()
     print("\n=== Anonymous")
-    Plant.generator()
+    anon = Plant.generator()
+    anon.show()
+    display_stats(anon)
+    
