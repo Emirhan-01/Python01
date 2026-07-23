@@ -2,7 +2,7 @@
 
 
 class Plant:
-    def __init__(self, name: str, height: float = 0.0, age: int = 0):
+    def __init__(self, name: str, height: float, age: int):
         self._name = name
         self._height = 0.0
         self._age = 0
@@ -53,10 +53,10 @@ class Flower(Plant):
         super().show()
         print(f" Color: {self.color}")
         if not self._bloom:
-            print(" Rose has not bloomed yet")
-            print("[asking the rose to bloom]")
+            print(f" {self._name} has not bloomed yet")
+            print(f"[asking the {self._name} to bloom]")
         else:
-            print(" Rose is blooming beautifully!")
+            print(f" {self._name} is blooming beautifully!")
 
 
 class Tree(Plant):
@@ -69,7 +69,7 @@ class Tree(Plant):
         self.set_diameter(trunk_diameter)
 
     def produce_shade(self) -> None:
-        print("[asking the oak to produce shade]")
+        print(f"[asking the {self._name} to produce shade]")
         print(
             f"Tree {self._name} now produce a shade of "
             f"{self._height}cm long and {self._diameter}cm wide."
@@ -102,24 +102,22 @@ class Vegetable(Plant):
             self.nutritional = nutritional_value
 
     def age(self) -> None:
-        self._age += 20
-        self.nutritional += self._age * 0.5
+        super().age()
+        self.nutritional += round(self._age * 0.5)
 
     def grow(self) -> None:
-        self._height += 42.0
-        self.nutritional += int(self._height * 0.1)
+        super().grow()
+        self.nutritional += round(self._height * 0.1)
 
     def show(self) -> None:
         super().show()
         print(
             f" Harvest season: April\n"
-            f" Nutritional value: {int(self.nutritional)}"
+            f" Nutritional value: {self.nutritional}"
         )
-
-        if (self._age < 30):
-            if self._age < 30:
-                i = 30 - self._age
-                print(f"[make tomato grow and age for {i} days]")
+        if self._age < 30:
+            i = 30 - self._age
+            print(f"[make {self._name} grow and age for {i} days]")
 
 
 if __name__ == "__main__":
