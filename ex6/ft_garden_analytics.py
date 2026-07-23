@@ -83,7 +83,6 @@ class Flower(Plant):
         super().__init__(name, height, age)
         self.color = color
         self._bloom = bloomed
-        self.counter._show_c = 0
 
     def show(self) -> None:
         super().show()
@@ -93,7 +92,7 @@ class Flower(Plant):
             display_stats(self)
             print(f"[asking the {self.name} to grow and bloom]")
         else:
-            print(" Rose is blooming beautifully!")
+            print(f" {self.name} is blooming beautifully!")
             display_stats(self)
 
     def bloom(self) -> None:
@@ -105,7 +104,6 @@ class Tree(Plant):
                  diameter: float = 0.0):
         super().__init__(name, height, age)
         self._diameter = diameter
-        self.counter._show_c = 0
         self.shade_c = 0
 
     def display(self) -> None:
@@ -131,7 +129,6 @@ class Seed(Flower):
                  bloomed: bool):
         super().__init__(name, height, age, color, bloomed)
         self.seeds = 0
-        self.counter._show_c = 0
 
     def bloom(self) -> None:
         super().bloom()
@@ -145,7 +142,7 @@ class Seed(Flower):
             print(f" Seeds: {self.seeds}")
             print(f" [make {self.name} grow, age and bloom]")
         else:
-            print(f" {self.name} is blooming beutifully!")
+            print(f" {self.name} is blooming beautifully!")
             print(f" Seeds: {self.seeds}")
             display_stats(self)
 

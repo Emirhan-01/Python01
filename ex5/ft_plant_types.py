@@ -14,7 +14,7 @@ class Plant:
         self._age += 1
 
     def grow(self) -> None:
-        self._height += 0.8
+        self._height = round(self._height + 0.8, 2)
 
     def show(self) -> None:
         print(f"{self._name}: {self._height}cm, {self._age} days old")
@@ -54,7 +54,6 @@ class Flower(Plant):
         print(f" Color: {self.color}")
         if not self._bloom:
             print(f" {self._name} has not bloomed yet")
-            print(f"[asking the {self._name} to bloom]")
         else:
             print(f" {self._name} is blooming beautifully!")
 
@@ -69,9 +68,8 @@ class Tree(Plant):
         self.set_diameter(trunk_diameter)
 
     def produce_shade(self) -> None:
-        print(f"[asking the {self._name} to produce shade]")
         print(
-            f"Tree {self._name} now produce a shade of "
+            f"Tree {self._name} now produces a shade of "
             f"{self._height}cm long and {self._diameter}cm wide."
         )
 
@@ -103,40 +101,43 @@ class Vegetable(Plant):
 
     def age(self) -> None:
         super().age()
-        self.nutritional += round(self._age * 0.5)
+        self.nutritional += 0.9
 
     def grow(self) -> None:
         super().grow()
-        self.nutritional += round(self._height * 0.1)
+        self.nutritional += 0.1
 
     def show(self) -> None:
         super().show()
         print(
-            f" Harvest season: April\n"
-            f" Nutritional value: {self.nutritional}"
+            f" Harvest season: {self.harvest_season}\n"
+            f" Nutritional value: {round(self.nutritional)}"
         )
-        if self._age < 30:
-            i = 30 - self._age
-            print(f"[make {self._name} grow and age for {i} days]")
 
 
 if __name__ == "__main__":
     print("=== Garden Plant Types ===")
+    
     print("=== Flower")
     rose = Flower("Rose", 15.0, 10, "red")
     rose.show()
 
+    print("[asking the rose to bloom]")
     rose.bloom()
     rose.show()
 
     print("\n=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
+    print("[asking the oak to produce shade]")
     oak.show()
 
     print("\n=== Vegetable")
     tomato = Vegetable("Tomato", 5.0, 10, 0)
     tomato.show()
 
-    tomato.age()
-    tomato.grow()
+    print("[make tomato grow and age for 20 days]")
+    for _ in range(20):
+        tomato.age()
+        tomato.grow()
+    
     tomato.show()
