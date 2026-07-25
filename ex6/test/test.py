@@ -103,22 +103,16 @@ class Tree(Plant):
         self._diameter = diameter
         self.shade_c = 0
 
-    def display(self) -> None:
-        print(f" {self.shade_c} shade")
-
     def shade(self) -> None:
         self.shade_c += 1
-        display_stats(self)
-        self.display()
+        print("[asking the oak to produce shade]")
+        print(f"Tree {self.name} now produce a shade of {self._height}cm "
+              f"long and {self._diameter}cm wide.")
 
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self._diameter}cm")
         display_stats(self)
-        self.display()
-        print("[asking the oak to produce shade]")
-        print(f"Tree {self.name} now produce a shade of {self._height}cm "
-              f"long and {self._diameter}cm wide.")
 
 
 class Seed(Flower):
@@ -147,14 +141,16 @@ class Seed(Flower):
 def display_stats(plant: Plant) -> None:
     print(f"[statistics for {plant.name}]")
     plant.counter.display_c()
+    if isinstance(plant, Tree):
+        print(f" {plant.shade_c} shade")
 
 
 if __name__ == "__main__":
     print("=== Garden statistics ===")
     print("=== Check year-old")
     
-    Plant.year(43)
-    Plant.year(404)
+    Plant.year(30)
+    Plant.year(400)
     
     print("\n=== Flower")
     rose = Flower("Rose", 15.0, 10, "red", False)
@@ -167,6 +163,7 @@ if __name__ == "__main__":
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
     oak.shade()
+    display_stats(oak)
     
     print("\n=== Seed")
     sunflower = Seed("Sunflower", 80.0, 45, "yellow", False)
