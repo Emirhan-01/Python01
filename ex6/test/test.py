@@ -97,14 +97,22 @@ class Flower(Plant):
 
 
 class Tree(Plant):
+    class _Counter(Plant._Counter):
+        def __init__(self) -> None:
+            super().__init__()
+            self.shade_c = 0
+
+        def display_c(self) -> None:
+            super().display_c()
+            print(f" {self.shade_c} shade")
+            
     def __init__(self, name: str, height: float, age: int,
                  diameter: float = 0.0):
         super().__init__(name, height, age)
         self._diameter = diameter
-        self.shade_c = 0
 
     def shade(self) -> None:
-        self.shade_c += 1
+        self.counter.shade_c += 1
         print("[asking the oak to produce shade]")
         print(f"Tree {self.name} now produce a shade of {self._height}cm "
               f"long and {self._diameter}cm wide.")
@@ -141,8 +149,6 @@ class Seed(Flower):
 def display_stats(plant: Plant) -> None:
     print(f"[statistics for {plant.name}]")
     plant.counter.display_c()
-    if isinstance(plant, Tree):
-        print(f" {plant.shade_c} shade")
 
 
 if __name__ == "__main__":
