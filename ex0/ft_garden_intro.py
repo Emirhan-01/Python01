@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 
 
-name = "Walnut"
-height = "15 meters"
-age = "10 yers"
+name = "Rose"
+height = "25cm"
+age = "30 days"
 
 if __name__ == "__main__":
     print("=== Welcome to My Garden ===")

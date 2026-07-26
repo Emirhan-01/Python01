@@ -41,7 +41,7 @@ class Plant:
     @staticmethod
     def is_older_than_year(days: int) -> bool:
         return days > 365
-            
+
     @staticmethod
     def year(day: int) -> None:
         is_older = Plant.is_older_than_year(day)
@@ -97,28 +97,31 @@ class Flower(Plant):
 
 
 class Tree(Plant):
+    class _Counter(Plant._Counter):
+        def __init__(self) -> None:
+            super().__init__()
+            self.shade_c = 0
+
+        def display_c(self) -> None:
+            super().display_c()
+            print(f" {self.shade_c} shade")
+
     def __init__(self, name: str, height: float, age: int,
                  diameter: float = 0.0):
         super().__init__(name, height, age)
+        self.counter: Tree._Counter = self._Counter()
         self._diameter = diameter
-        self.shade_c = 0
-
-    def display(self) -> None:
-        print(f" {self.shade_c} shade")
 
     def shade(self) -> None:
-        self.shade_c += 1
-        display_stats(self)
-        self.display()
+        self.counter.shade_c += 1
+        print("[asking the oak to produce shade]")
+        print(f"Tree {self.name} now produce a shade of {self._height}cm "
+              f"long and {self._diameter}cm wide.")
 
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self._diameter}cm")
         display_stats(self)
-        self.display()
-        print("[asking the oak to produce shade]")
-        print(f"Tree {self.name} now produce a shade of {self._height}cm "
-              f"long and {self._diameter}cm wide.")
 
 
 class Seed(Flower):
@@ -152,18 +155,23 @@ def display_stats(plant: Plant) -> None:
 if __name__ == "__main__":
     print("=== Garden statistics ===")
     print("=== Check year-old")
-    Plant.year(43)
-    Plant.year(404)
+
+    Plant.year(30)
+    Plant.year(400)
+
     print("\n=== Flower")
     rose = Flower("Rose", 15.0, 10, "red", False)
     rose.show()
     rose.bloom()
     rose.grow(8)
     rose.show()
+
     print("\n=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
     oak.shade()
+    display_stats(oak)
+
     print("\n=== Seed")
     sunflower = Seed("Sunflower", 80.0, 45, "yellow", False)
     sunflower.show()
@@ -171,8 +179,8 @@ if __name__ == "__main__":
     sunflower.grow(30)
     sunflower.age(20)
     sunflower.show()
+
     print("\n=== Anonymous")
     anon = Plant.generator()
     anon.show()
     display_stats(anon)
-    
